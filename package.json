@@ -1,0 +1,12 @@
+{
+  "name": "botanchaodabatlai",
+  "version": "1.0.0",
+  "description": "Baccarat Sexy Key Gate & Encrypted API on Render",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
