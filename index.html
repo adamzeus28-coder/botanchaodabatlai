@@ -1,0 +1,1961 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google" content="notranslate">
+<meta name="theme-color" content="#f4f1ea">
+<title>Baccarat Sexy • Key Gate & PiP</title>
+<style>
+:root{
+  --bg:#f4f1ea;
+  --card:#ffffff;
+  --ink:#0d0d0d;
+  --muted:#4b5563;
+  --yellow:#ffde59;
+  --blue:#2563eb;
+  --blue-hover:#1d4ed8;
+  --green:#16a34a;
+  --green-bright:#22c55e;
+  --green-bg:#dcfce7;
+  --red:#dc2626;
+  --pink-player:#ff4d79;
+  --red-bg:#fee2e2;
+  --grid-line:#cbd5e1;
+  --border:3px solid #0d0d0d;
+  --border-sm:2px solid #0d0d0d;
+  --shadow:5px 5px 0px #0d0d0d;
+  --shadow-sm:3px 3px 0px #0d0d0d;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  margin:0;
+  min-height:100vh;
+  background-color:var(--bg);
+  background-image:radial-gradient(#0d0d0d 1px, transparent 1px);
+  background-size:20px 20px;
+  font-family:'Space Grotesk', Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color:var(--ink);
+  padding:16px 14px 48px;
+}
+button,input,select{font:inherit;color:inherit}
+
+/* KEY GATE OVERLAY */
+.key-gate{
+  min-height:calc(100vh - 64px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.gate-card{
+  width:min(520px, 100%);
+  background:var(--card);
+  border:var(--border);
+  box-shadow:8px 8px 0 #0d0d0d;
+  padding:22px 20px;
+}
+.gate-head{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:14px;
+}
+.gate-logo{
+  width:46px;height:46px;
+  background:#ff5757;
+  border:var(--border-sm);
+  box-shadow:var(--shadow-sm);
+  display:grid;place-items:center;
+  font-size:22px;font-weight:900;color:#fff;
+}
+.gate-head h1{margin:0;font-size:21px;font-weight:900;text-transform:uppercase}
+.gate-head p{margin:3px 0 0;font-size:12.5px;font-weight:700;color:var(--muted)}
+.gate-input{
+  width:100%;
+  background:#fff;
+  border:var(--border-sm);
+  box-shadow:var(--shadow-sm);
+  padding:11px 12px;
+  font-size:14px;
+  font-weight:800;
+  outline:none;
+  margin-bottom:12px;
+}
+.gate-input:focus{background:#fffbeb}
+.gate-btn-main{
+  width:100%;
+  background:var(--yellow);
+  border:var(--border-sm);
+  box-shadow:var(--shadow-sm);
+  padding:11px 16px;
+  font-size:14px;
+  font-weight:900;
+  text-transform:uppercase;
+  cursor:pointer;
+}
+.gate-btn-main:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #0d0d0d}
+.gate-status{margin-top:10px;font-size:12.5px;font-weight:800;color:var(--muted)}
+.gate-box{
+  display:none;
+  margin-top:14px;
+  padding:12px;
+  background:#f8fafc;
+  border:var(--border-sm);
+}
+.token-pill{
+  margin-top:6px;
+  padding:8px;
+  background:#0d0d0d;
+  color:#a7f3d0;
+  font-family:ui-monospace,monospace;
+  font-size:11.5px;
+  word-break:break-all;
+}
+.gate-actions{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:12px;
+}
+.btn-get-api{
+  border:var(--border-sm);
+  box-shadow:var(--shadow-sm);
+  padding:10px;
+  font-size:12.5px;
+  font-weight:900;
+  text-transform:uppercase;
+  cursor:pointer;
+  background:#fff;
+}
+.btn-get-api.his{background:#dbeafe}
+.btn-get-api.dd{background:#fee2e2}
+.btn-open-ui{
+  width:100%;
+  margin-top:10px;
+  background:var(--green-bright);
+  border:var(--border-sm);
+  box-shadow:var(--shadow-sm);
+  padding:10px;
+  font-size:13px;
+  font-weight:900;
+  text-transform:uppercase;
+  cursor:pointer;
+}
+.gate-api-out{
+  display:none;
+  margin-top:10px;
+  padding:10px;
+  background:#0d0d0d;
+  color:#fde047;
+  font-family:ui-monospace,monospace;
+  font-size:11.5px;
+  max-height:220px;
+  overflow:auto;
+  white-space:pre-wrap;
+  word-break:break-all;
+}
+
+.wrap{width:min(1140px,100%);margin:auto;display:none}
+.wrap.unlocked{display:block}
+
+/* HEADER BANNER */
+.top-banner{
+  background:var(--card);
+  border:var(--border);
+  box-shadow:var(--shadow);
+  padding:14px 18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  flex-wrap:wrap;
+  margin-bottom:16px;
+}
+.banner-left{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.btn-tool{
+  background:var(--yellow);
+  border:var(--border-sm);
+  box-shadow:var(--shadow-sm);
+  padding:8px 13px;
+  font-weight:900;
+  font-size:12.5px;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  text-transform:uppercase;
+  transition:transform .1s, box-shadow .1s;
+}
+.btn-tool:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #0d0d0d}
+.btn-pip-main{
+  background:#ff4d79;
+  color:#fff;
+  border:var(--border-sm);
+  box-shadow:var(--shadow-sm);
+  padding:8px 13px;
+  font-weight:900;
+  font-size:12.5px;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  text-transform:uppercase;
+  transition:transform .1s, box-shadow .1s;
+}
+.btn-pip-main:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #0d0d0d}
+
+.brand-box{display:flex;align-items:center;gap:12px}
+.brand-icon{
+  width:46px;height:46px;
+  background:#ff5757;
+  border:var(--border-sm);
+  box-shadow:var(--shadow-sm);
+  display:grid;place-items:center;
+  font-size:22px;font-weight:900;color:#fff;
+}
+.brand-title h1{
+  margin:0;
+  font-size:clamp(20px,3.5vw,26px);
+  font-weight:900;
+  letter-spacing:-0.02em;
+  text-transform:uppercase;
+}
+.brand-title p{
+  margin:3px 0 0;
+  font-size:12.5px;
+  font-weight:600;
+  color:var(--muted);
+}
+
+.banner-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sys-badge{
+  background:var(--green-bg);
+  border:var(--border-sm);
+  padding:6px 11px;
+  font-size:12px;
+  font-weight:800;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+.sys-dot{width:8px;height:8px;background:var(--green);border:1.5px solid #0d0d0d}
+
+/* FILTER BAR */
+.filter-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:10px;
+}
+.filter-pills{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill-btn{
+  background:var(--card);
+  border:var(--border-sm);
+  box-shadow:var(--shadow-sm);
+  padding:7px 14px;
+  font-size:13px;
+  font-weight:800;
+  cursor:pointer;
+  transition:transform .1s, box-shadow .1s;
+}
+.pill-btn.active{
+  background:var(--ink);
+  color:var(--yellow);
+}
+.pill-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #0d0d0d}
+
+.search-box{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex:1;
+  max-width:300px;
+  min-width:210px;
+}
+.search-box input{
+  width:100%;
+  background:var(--card);
+  border:var(--border-sm);
+  box-shadow:var(--shadow-sm);
+  padding:8px 12px;
+  font-size:13px;
+  font-weight:700;
+  outline:none;
+}
+.search-box input:focus{background:#fffbeb}
+
+.count-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:12px;
+  font-size:13px;
+  font-weight:900;
+  text-transform:uppercase;
+}
+
+/* CARDS GRID */
+.cards-grid{
+  display:grid;
+  grid-template-columns:repeat(2, 1fr);
+  gap:18px;
+}
+@media(max-width:820px){
+  .cards-grid{grid-template-columns:1fr}
+}
+
+.t-card{
+  background:var(--card);
+  border:var(--border);
+  box-shadow:var(--shadow);
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+
+/* CARD HEADER */
+.t-card-head{
+  background:#f8fafc;
+  border-bottom:var(--border);
+  padding:10px 12px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.t-name{
+  font-size:15px;
+  font-weight:900;
+  display:flex;
+  align-items:center;
+  gap:7px;
+  text-transform:uppercase;
+}
+.t-diamond{
+  display:inline-block;
+  width:10px;height:10px;
+  background:var(--blue);
+  border:1.5px solid #0d0d0d;
+  transform:rotate(45deg);
+}
+.head-actions{display:flex;align-items:center;gap:6px}
+.live-tag{
+  background:var(--green-bg);
+  border:var(--border-sm);
+  padding:3px 8px;
+  font-size:11px;
+  font-weight:900;
+  color:#065f46;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+}
+.live-tag i{
+  width:7px;height:7px;
+  background:var(--green);
+  border-radius:50%;
+  display:inline-block;
+}
+
+/* ROADMAP SECTION */
+.road-area{
+  padding:10px 12px 8px;
+  background:#ffffff;
+  border-bottom:var(--border);
+}
+.road-scroll{
+  overflow-x:auto;
+  border:var(--border-sm);
+  background:#ffffff;
+}
+.road-scroll::-webkit-scrollbar{height:6px}
+.road-scroll::-webkit-scrollbar-thumb{background:#0d0d0d}
+
+.big-road{
+  display:grid;
+  grid-template-rows:repeat(6, 23px);
+  grid-auto-flow:column;
+  grid-auto-columns:23px;
+  width:max-content;
+  min-width:100%;
+  background:#fff;
+}
+.br-cell{
+  width:23px;height:23px;
+  border-right:1px solid var(--grid-line);
+  border-bottom:1px solid var(--grid-line);
+  display:grid;
+  place-items:center;
+}
+.br-cell:nth-child(6n){border-bottom:none}
+
+.bead-ring{
+  width:17px;height:17px;
+  border-radius:50%;
+  border:2px solid #0d0d0d;
+  display:grid;
+  place-items:center;
+  font-size:9.5px;
+  font-weight:900;
+  line-height:1;
+  background:#fff;
+}
+.bead-ring.P{border-color:var(--blue);color:var(--blue);background:#eff6ff}
+.bead-ring.B{border-color:var(--red);color:var(--red);background:#fef2f2}
+.bead-ring.T{border-color:var(--green);color:var(--green);background:#f0fdf4}
+.bead-ring.latest{
+  box-shadow:0 0 0 2px #0d0d0d;
+  transform:scale(1.06);
+}
+
+.road-legend{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:8px;
+  font-size:11.5px;
+  font-weight:800;
+}
+.leg-items{display:flex;align-items:center;gap:12px}
+.leg-item{display:inline-flex;align-items:center;gap:4px}
+.leg-dot{
+  width:15px;height:15px;border-radius:50%;
+  border:2px solid;display:grid;place-items:center;
+  font-size:8.5px;font-weight:900;
+}
+.leg-dot.P{border-color:var(--blue);color:var(--blue)}
+.leg-dot.B{border-color:var(--red);color:var(--red)}
+.leg-dot.T{border-color:var(--green);color:var(--green)}
+
+.shoe-meta{
+  color:var(--muted);
+  font-size:11px;
+  font-weight:800;
+}
+
+/* ACCURACY & WIN/LOSS BARS SECTION */
+.stats-area{
+  padding:12px 14px;
+  background:#fffdf7;
+  display:grid;
+  grid-template-columns:108px 1fr;
+  gap:14px;
+  align-items:center;
+}
+.acc-big{
+  border-right:var(--border-sm);
+  padding-right:10px;
+}
+.acc-big strong{
+  display:block;
+  font-size:27px;
+  font-weight:900;
+  line-height:1.05;
+  letter-spacing:-0.03em;
+}
+.acc-big small{
+  display:block;
+  margin-top:4px;
+  font-size:11.5px;
+  font-weight:800;
+  color:var(--muted);
+}
+
+.bars-col{display:flex;flex-direction:column;gap:6px}
+.bar-row{
+  display:grid;
+  grid-template-columns:44px 1fr 24px;
+  align-items:center;
+  gap:8px;
+  font-size:11.5px;
+  font-weight:800;
+}
+.bar-track{
+  height:9px;
+  background:#e5e7eb;
+  border:1.5px solid #0d0d0d;
+  overflow:hidden;
+}
+.bar-fill{height:100%}
+.bar-fill.win{background:var(--green)}
+.bar-fill.lose{background:var(--red)}
+.bar-fill.tie{background:var(--yellow)}
+.bar-num{text-align:right;font-weight:900}
+
+.card-subfoot{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-top:4px;
+  padding-top:5px;
+  border-top:1.5px dashed #cbd5e1;
+  font-size:11px;
+  font-weight:800;
+  color:var(--muted);
+}
+.next-chip{
+  padding:2px 7px;
+  border:1.5px solid #0d0d0d;
+  font-weight:900;
+  font-size:10.5px;
+  color:#fff;
+  display:inline-flex;
+  flex-direction:column;
+  align-items:center;
+  line-height:1.15;
+}
+.next-chip.B{background:var(--red)}
+.next-chip.P{background:var(--blue)}
+.lot-hoa-tag{
+  font-size:9.5px;
+  font-weight:900;
+  color:#fde047;
+  margin-top:2px;
+  letter-spacing:0.02em;
+}
+.lot-hoa-badge{
+  display:inline-block;
+  margin-top:4px;
+  padding:2px 8px;
+  background:#16a34a;
+  color:#fff;
+  border:1.5px solid #0d0d0d;
+  font-size:10.5px;
+  font-weight:900;
+  text-transform:uppercase;
+}
+.pip-lot-hoa{
+  margin-top:6px;
+  padding:4px 8px;
+  background:#16a34a;
+  color:#ffffff;
+  border:2px solid #0d0d0d;
+  font-size:12.5px;
+  font-weight:900;
+  text-transform:uppercase;
+  letter-spacing:0.03em;
+}
+
+/* CARD FOOTER BUTTONS */
+.card-footer-btns{
+  display:grid;
+  grid-template-columns:1fr auto;
+  border-top:var(--border);
+}
+.btn-enter{
+  background:var(--blue);
+  color:#ffffff;
+  border:none;
+  padding:11px;
+  font-size:13.5px;
+  font-weight:900;
+  cursor:pointer;
+  transition:background .12s;
+}
+.btn-enter:hover{background:var(--blue-hover)}
+.btn-pip-card{
+  background:var(--yellow);
+  color:var(--ink);
+  border:none;
+  border-left:var(--border);
+  padding:0 16px;
+  font-size:13px;
+  font-weight:900;
+  cursor:pointer;
+}
+.btn-pip-card:hover{background:#fde047}
+
+/* FLOATING IN-APP PIP WIDGET */
+.pip-float{
+  position:fixed;
+  left:16px;
+  bottom:20px;
+  width:255px;
+  background:#ffffff;
+  border:3px solid #0d0d0d;
+  box-shadow:6px 6px 0px #0d0d0d;
+  z-index:1200;
+  display:none;
+  user-select:none;
+  touch-action:none;
+}
+.pip-float.show{display:block}
+.pip-top-bar{
+  background:#ffde59;
+  border-bottom:3px solid #0d0d0d;
+  padding:7px 10px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  cursor:grab;
+}
+.pip-top-bar:active{cursor:grabbing}
+.pip-tbl-name{font-size:15px;font-weight:900;color:#0d0d0d;letter-spacing:0.02em}
+.pip-top-right{display:flex;align-items:center;gap:6px}
+.pip-live-badge{
+  background:#22c55e;
+  border:2px solid #0d0d0d;
+  padding:2px 8px;
+  font-size:11px;
+  font-weight:900;
+  color:#0d0d0d;
+}
+.pip-close-x{
+  background:#fff;
+  border:2px solid #0d0d0d;
+  width:22px;height:22px;
+  display:grid;place-items:center;
+  font-size:11px;font-weight:900;
+  cursor:pointer;
+}
+.pip-body{padding:12px 14px 14px;text-align:center;background:#ffffff}
+.pip-round{font-size:14px;font-weight:900;color:#0d0d0d;margin-bottom:8px}
+.pip-pred-box{
+  width:100%;
+  padding:12px 10px;
+  border:3px solid #0d0d0d;
+  font-size:26px;
+  font-weight:900;
+  color:#ffffff;
+  letter-spacing:0.01em;
+  text-shadow:1px 1px 0 #0d0d0d;
+}
+.pip-pred-box.P{background:#ff4d79}
+.pip-pred-box.B{background:#ef4444}
+.pip-pred-box.WAIT{background:#6b7280;font-size:18px}
+.pip-sub-controls{
+  margin-top:9px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+}
+.pip-select{
+  flex:1;
+  background:#f8fafc;
+  border:2px solid #0d0d0d;
+  padding:4px 6px;
+  font-size:11.5px;
+  font-weight:900;
+  outline:none;
+}
+.pip-os-btn{
+  background:#2563eb;
+  color:#fff;
+  border:2px solid #0d0d0d;
+  padding:4px 8px;
+  font-size:11px;
+  font-weight:900;
+  cursor:pointer;
+  white-space:nowrap;
+}
+
+/* MODAL */
+.modal-backdrop{
+  position:fixed;inset:0;
+  background:rgba(13,13,13,.65);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:14px;
+  z-index:1100;
+}
+.modal-backdrop.open{display:flex}
+.modal-box{
+  width:min(680px,100%);
+  max-height:90vh;
+  background:var(--card);
+  border:var(--border);
+  box-shadow:8px 8px 0 #0d0d0d;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+.modal-head{
+  background:var(--yellow);
+  border-bottom:var(--border);
+  padding:12px 16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.modal-head h3{margin:0;font-size:16px;font-weight:900;text-transform:uppercase}
+.btn-close{
+  background:#fff;
+  border:var(--border-sm);
+  box-shadow:2px 2px 0 #0d0d0d;
+  padding:4px 10px;
+  font-weight:900;
+  cursor:pointer;
+}
+.modal-body{padding:14px 16px;overflow-y:auto}
+.modal-summary{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  margin-bottom:12px;
+}
+.ms-item{background:#f8fafc;border:var(--border-sm);padding:8px 10px}
+.ms-item small{display:block;font-size:10.5px;font-weight:800;color:var(--muted)}
+.ms-item strong{font-size:15px;font-weight:900}
+
+.hist-table{
+  width:100%;
+  border-collapse:collapse;
+  border:var(--border-sm);
+  font-size:12.5px;
+}
+.hist-table th{
+  background:#0d0d0d;
+  color:#fff;
+  padding:8px;
+  text-align:left;
+  font-weight:800;
+}
+.hist-table td{
+  padding:7px 8px;
+  border-bottom:1.5px solid #e2e8f0;
+  font-weight:700;
+}
+.tag-side{
+  display:inline-block;
+  padding:2px 8px;
+  border:1.5px solid #0d0d0d;
+  font-weight:900;
+  font-size:11px;
+  color:#fff;
+}
+.tag-side.B{background:var(--red)}
+.tag-side.P{background:var(--blue)}
+.tag-side.T{background:var(--green)}
+
+.tools-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-bottom:12px;
+}
+@media(max-width:520px){.tools-grid{grid-template-columns:1fr}}
+.tool-action{
+  background:#fff;
+  border:var(--border-sm);
+  box-shadow:var(--shadow-sm);
+  padding:10px 12px;
+  text-align:left;
+  cursor:pointer;
+  font-weight:800;
+}
+.tool-action:hover{background:#fefce8}
+.json-pre{
+  background:#0d0d0d;
+  color:#a7f3d0;
+  padding:10px;
+  font-family:ui-monospace,monospace;
+  font-size:11.5px;
+  max-height:280px;
+  overflow:auto;
+  border:var(--border-sm);
+  white-space:pre-wrap;
+  word-break:break-all;
+}
+</style>
+<script>
+</script>
+</head>
+<body>
+
+<!-- MÀN HÌNH NHẬP KEY & LẤY TOKEN / API -->
+<div class="key-gate" id="keyGate">
+  <div class="gate-card">
+    <div class="gate-head">
+      <div class="gate-logo">🔑</div>
+      <div>
+        <h1>Baccarat API Key Gate</h1>
+        <p>Nhập key thuê để cấp Token xác thực</p>
+      </div>
+    </div>
+
+    <input class="gate-input" id="gateKeyInput" type="text" placeholder="Nhập key thuê của bạn" autocomplete="off">
+    <button class="gate-btn-main" onclick="activateRentalKey()">Kích hoạt Key & Lấy Token</button>
+    <div class="gate-status" id="gateStatus"></div>
+
+    <div class="gate-box" id="gateUnlockedBox">
+      <div style="font-size:12px;font-weight:900;color:#15803d">✓ KEY HỢP LỆ — TOKEN XÁC THỰC ĐÃ CẤP</div>
+      <div class="token-pill" id="gateTokenDisplay"></div>
+      <div class="gate-status" id="gatePlanText" style="margin-top:6px"></div>
+
+      <div class="gate-actions">
+        <button class="btn-get-api his" onclick="testRentApi('history')">📜 Lấy API History</button>
+        <button class="btn-get-api dd" onclick="testRentApi('dudoan')">🎯 Lấy API Dự đoán</button>
+      </div>
+
+      <button class="btn-open-ui" onclick="enterDashboard()">Mở giao diện bảng cầu trực tiếp →</button>
+      <div class="gate-api-out" id="gateApiOutput"></div>
+    </div>
+  </div>
+</div>
+
+<!-- GIAO DIỆN CHÍNH SAU KHI XÁC THỰC KEY -->
+<div class="wrap" id="mainAppWrap">
+  <!-- TOP BANNER -->
+  <header class="top-banner">
+    <div class="banner-left">
+      <button class="btn-tool" onclick="openToolsModal()">← Kho công cụ</button>
+      <div class="brand-box">
+        <div class="brand-icon">♠</div>
+        <div class="brand-title">
+          <h1>Baccarat Sexy</h1>
+          <p>Chỉ hiển thị bàn đang hoạt động có lịch sử · Đối soát dự đoán thật theo thời gian thực.</p>
+        </div>
+      </div>
+    </div>
+    <div class="banner-right">
+      <button class="btn-pip-main" onclick="openPiPForTable()">📺 Bật PiP</button>
+      <div class="sys-badge"><span class="sys-dot" id="sysDot"></span><span id="sysText">Đang tải...</span></div>
+      <button class="btn-tool" style="background:#fff" onclick="loadAllTables(true)">↻ Làm mới</button>
+    </div>
+  </header>
+
+  <!-- FILTER & SEARCH -->
+  <div class="filter-bar">
+    <div class="filter-pills" id="filterPills">
+      <button class="pill-btn active" data-filter="ALL" onclick="setFilter('ALL', this)">Tất cả</button>
+      <button class="pill-btn" data-filter="NUM" onclick="setFilter('NUM', this)">01–15</button>
+      <button class="pill-btn" data-filter="C1" onclick="setFilter('C1', this)">C01–C10</button>
+      <button class="pill-btn" data-filter="C2" onclick="setFilter('C2', this)">C11–C22</button>
+    </div>
+    <div class="search-box">
+      <input id="searchInput" type="text" placeholder="Tìm theo số bàn (vd: c09, 13)..." oninput="renderGrid()">
+    </div>
+  </div>
+
+  <div class="count-bar">
+    <span id="tableCountText">0 bàn hoạt động</span>
+    <span id="uptimeText" style="color:var(--muted);font-size:11.5px"></span>
+  </div>
+
+  <!-- MAIN CARDS GRID -->
+  <main class="cards-grid" id="cardsGrid">
+    <div style="grid-column:1/-1;background:#fff;border:3px solid #0d0d0d;padding:24px;text-align:center;font-weight:800">
+      Đang tải danh sách bàn có lịch sử...
+    </div>
+  </main>
+</div>
+
+<!-- FLOATING IN-APP PIP WIDGET -->
+<div class="pip-float" id="pipFloatWidget">
+  <div class="pip-top-bar" id="pipDragHandle">
+    <span class="pip-tbl-name" id="pipTblTitle">C09</span>
+    <div class="pip-top-right">
+      <span class="pip-live-badge">Trực tiếp</span>
+      <button class="pip-close-x" onclick="closeInAppPiP()" title="Đóng PiP">✕</button>
+    </div>
+  </div>
+  <div class="pip-body">
+    <div class="pip-round" id="pipRoundText">Phiên 1</div>
+    <div class="pip-pred-box P" id="pipPredBox">Player</div>
+    <div class="pip-lot-hoa" id="pipLotHoa" style="display:none">Lót Hoà</div>
+    <div class="pip-sub-controls">
+      <select class="pip-select" id="pipTableSelect" onchange="switchPiPTable(this.value)"></select>
+      <button class="pip-os-btn" onclick="launchNativeSystemPiP()" title="Nổi ra ngoài trình duyệt / màn hình chính">Nổi ngoài app ↗</button>
+    </div>
+  </div>
+</div>
+
+<canvas id="pipCanvas" width="480" height="330" style="display:none"></canvas>
+<video id="pipVideo" muted playsinline autoplay loop style="position:fixed;width:1px;height:1px;opacity:0.01;pointer-events:none;bottom:0;right:0"></video>
+
+<!-- MODAL CHI TIẾT BÀN -->
+<div class="modal-backdrop" id="detailModal" onclick="if(event.target===this)closeDetailModal()">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="modalTableTitle">Chi tiết bàn</h3>
+      <div style="display:flex;gap:8px">
+        <button class="btn-close" style="background:#ff4d79;color:#fff" id="modalPipBtn">📺 Bật PiP bàn này</button>
+        <button class="btn-close" onclick="closeDetailModal()">ĐÓNG ✕</button>
+      </div>
+    </div>
+    <div class="modal-body" id="modalTableBody"></div>
+  </div>
+</div>
+
+<!-- MODAL KHO CÔNG CỤ API -->
+<div class="modal-backdrop" id="toolsModal" onclick="if(event.target===this)closeToolsModal()">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>Kho công cụ & API Endpoints (Kèm Token)</h3>
+      <button class="btn-close" onclick="closeToolsModal()">ĐÓNG ✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="tools-grid">
+        <button class="tool-action" onclick="fetchApiPreview('/api/dudoan')">🎯 GET /api/dudoan<br><small style="color:#4b5563">Dự đoán các bàn hoạt động</small></button>
+        <button class="tool-action" onclick="fetchApiPreview('/api/history')">📜 GET /api/history<br><small style="color:#4b5563">Lịch sử & đối soát thật</small></button>
+        <button class="tool-action" onclick="fetchApiPreview('/api/thongke')">📈 GET /api/thongke<br><small style="color:#4b5563">Thống kê đúng / sai thật</small></button>
+        <button class="tool-action" onclick="fetchApiPreview('/tables')">🎲 GET /tables<br><small style="color:#4b5563">Danh sách bàn có lịch sử</small></button>
+      </div>
+      <div class="json-pre" id="apiJsonPreview">Chọn một endpoint phía trên để kiểm tra dữ liệu JSON trực tiếp...</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+let allTablesData = [];
+let activeFilter = 'ALL';
+let pipTableId = '';
+let pipCanvasInterval = null;
+let pipBackgroundTimer = null;
+let docPipWin = null;
+let pollTimer = null;
+let activeDetailTableId = null;
+
+let activeToken = sessionStorage.getItem('bcr_api_token') || '';
+let activeApis = JSON.parse(sessionStorage.getItem('bcr_api_list') || '[]');
+
+$('gateKeyInput').value = localStorage.getItem('bcr_rental_key') || 'BCR-1NGAY-ZEUSS';
+
+
+async function decryptApiResponse(res) {
+  const raw = await res.json();
+  if (!raw || !raw.enc) return raw;
+  try {
+    const passBytes = new TextEncoder().encode('ZEUSS_BCR_1NGAY_AES256_SECRET_2026');
+    const hashBuf = await crypto.subtle.digest('SHA-256', passBytes);
+    const key = await crypto.subtle.importKey('raw', hashBuf, { name: 'AES-GCM' }, false, ['decrypt']);
+    const iv = Uint8Array.from(atob(raw.iv), c => c.charCodeAt(0));
+    const cipherBytes = Uint8Array.from(atob(raw.cipher), c => c.charCodeAt(0));
+    const tagBytes = Uint8Array.from(atob(raw.tag), c => c.charCodeAt(0));
+    const combined = new Uint8Array(cipherBytes.length + tagBytes.length);
+    combined.set(cipherBytes, 0);
+    combined.set(tagBytes, cipherBytes.length);
+    const plainBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, combined);
+    return JSON.parse(new TextDecoder().decode(plainBuf));
+  } catch (e) {
+    return raw;
+  }
+}
+
+function authHeaders() {
+  return activeToken ? { 'Authorization': 'Bearer ' + activeToken } : {};
+}
+
+function setGateStatus(msg, isErr = false) {
+  const el = $('gateStatus');
+  el.textContent = msg;
+  el.style.color = isErr ? '#dc2626' : '#4b5563';
+}
+
+async function activateRentalKey() {
+  const key = ($('gateKeyInput').value || '').trim();
+  if (!key) return setGateStatus('Vui lòng nhập key thuê!', true);
+
+  setGateStatus('Đang xác thực key với máy chủ...');
+  try {
+    let devId = localStorage.getItem('bcr_dev_fp');
+    if (!devId) {
+      devId = 'DEV-' + Math.random().toString(36).slice(2, 10) + '-' + Date.now().toString(36);
+      localStorage.setItem('bcr_dev_fp', devId);
+    }
+    const res = await fetch('/api/token', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ key, deviceId: devId })
+    });
+
+    const data = await res.json();
+    if (!res.ok || !data.success) {
+      activeToken = '';
+      activeApis = [];
+      sessionStorage.removeItem('bcr_api_token');
+      sessionStorage.removeItem('bcr_api_list');
+      $('gateUnlockedBox').style.display = 'none';
+      return setGateStatus(data.error || 'Lỗi: Key giả, không tồn tại, đã khóa hoặc hết hạn!', true);
+    }
+
+    activeToken = data.token;
+    activeApis = data.apis || [];
+    localStorage.setItem('bcr_rental_key', key);
+    sessionStorage.setItem('bcr_api_token', activeToken);
+    sessionStorage.setItem('bcr_api_list', JSON.stringify(activeApis));
+
+    $('gateTokenDisplay').textContent = activeToken;
+    $('gatePlanText').textContent =
+      `Xác thực thành công key thời hạn : 1 ngày • Hết hạn: ${new Date(data.key_expires_at * 1000).toLocaleString('vi-VN')}`;
+    $('gateUnlockedBox').style.display = 'block';
+    $('gateApiOutput').style.display = 'none';
+    setGateStatus('Xác thực thành công key thời hạn : 1 ngày');
+  } catch (e) {
+    setGateStatus('Lỗi kết nối server: ' + e.message, true);
+  }
+}
+
+async function testRentApi(which) {
+  if (!activeToken) return setGateStatus('Bạn cần kích hoạt key trước!', true);
+  const url = which === 'history' ? '/api/history' : '/api/dudoan';
+  const label = which === 'history' ? 'History (/api/history)' : 'Dự đoán (/api/dudoan)';
+  const outEl = $('gateApiOutput');
+  outEl.style.display = 'block';
+  outEl.style.color = '#fde047';
+  outEl.textContent = `Đang gọi ${label}...`;
+
+  try {
+    const res = await fetch(url, { headers: authHeaders() });
+    if (!res.ok) {
+      outEl.style.color = '#f87171';
+      outEl.textContent = `BÁO LỖI (${res.status}): Key của bạn KHÔNG thuê gói "${which}" nên không thể lấy API ${label}!`;
+      return;
+    }
+    const js = await decryptApiResponse(res);
+    outEl.style.color = '#a7f3d0';
+    outEl.textContent = `✓ LẤY THÀNH CÔNG ${label} (Token: ${activeToken})
+` + JSON.stringify(js, null, 2);
+  } catch (e) {
+    outEl.style.color = '#f87171';
+    outEl.textContent = 'Lỗi: ' + e.message;
+  }
+}
+
+function enterDashboard() {
+  if (window.isDevToolsBlocked && window.isDevToolsBlocked()) {
+    return;
+  }
+  if (!activeToken) {
+    // Tự kích hoạt key mặc định nếu người dùng bấm trực tiếp
+    activateRentalKey().then(() => {
+      if (activeToken) {
+        enterDashboard();
+      }
+    });
+    return;
+  }
+  const gate = $('keyGate');
+  const wrap = $('mainAppWrap');
+  if (gate) gate.style.display = 'none';
+  if (wrap) {
+    wrap.classList.add('unlocked');
+    wrap.style.setProperty('display', 'block', 'important');
+  }
+  loadAllTables(true);
+  if (pollTimer) clearInterval(pollTimer);
+  pollTimer = setInterval(() => loadAllTables(false), 4000);
+}
+
+function logoutKey() {
+  activeToken = '';
+  activeApis = [];
+  sessionStorage.removeItem('bcr_api_token');
+  sessionStorage.removeItem('bcr_api_list');
+  if (pollTimer) clearInterval(pollTimer);
+  $('mainAppWrap').classList.remove('unlocked');
+  $('keyGate').style.display = 'flex';
+  $('gateUnlockedBox').style.display = 'none';
+  setGateStatus('Đã thoát phiên. Nhập key khác để tiếp tục.');
+}
+
+function fmtAcc(num) {
+  const n = Number(num || 0);
+  return Number.isInteger(n) ? `${n}%` : `${n.toFixed(1).replace('.', ',')}%`;
+}
+
+function buildBigRoadMatrix(seq) {
+  const rows = 6;
+  const cols = 28;
+  const grid = Array.from({ length: rows }, () => Array(cols).fill(null));
+  if (!seq || !seq.length) return grid;
+
+  const items = seq.slice(-60);
+  let col = 0;
+  let row = 0;
+  let lastSide = null;
+  let streakStartCol = 0;
+
+  for (let i = 0; i < items.length; i++) {
+    const ch = items[i];
+    const isLast = (i === items.length - 1);
+
+    if (i === 0) {
+      grid[0][0] = { code: ch, isLast };
+      lastSide = (ch === 'T') ? null : ch;
+      streakStartCol = 0;
+      continue;
+    }
+
+    if (ch === 'T') {
+      if (row + 1 < rows && !grid[row + 1][col]) {
+        row++;
+      } else {
+        col++;
+        if (col >= cols) break;
+      }
+      grid[row][col] = { code: 'T', isLast };
+      continue;
+    }
+
+    if (lastSide === null) {
+      lastSide = ch;
+      if (row + 1 < rows && !grid[row + 1][col]) {
+        row++;
+      } else {
+        col++;
+        row = 0;
+      }
+      if (col >= cols) break;
+      grid[row][col] = { code: ch, isLast };
+      continue;
+    }
+
+    if (ch === lastSide) {
+      if (row + 1 < rows && !grid[row + 1][col]) {
+        row++;
+      } else {
+        col++;
+      }
+    } else {
+      streakStartCol++;
+      col = streakStartCol;
+      row = 0;
+      while (col < cols && grid[0][col] !== null) {
+        col++;
+        streakStartCol = col;
+      }
+      lastSide = ch;
+    }
+
+    if (col >= cols) break;
+    grid[row][col] = { code: ch, isLast };
+  }
+
+  return grid;
+}
+
+function renderRoadHTML(seq) {
+  const matrix = buildBigRoadMatrix(seq);
+  const cols = matrix[0].length;
+  let html = '';
+  for (let c = 0; c < cols; c++) {
+    for (let r = 0; r < 6; r++) {
+      const cell = matrix[r][c];
+      if (cell) {
+        const label = cell.code === 'T' ? 'H' : cell.code;
+        html += `<div class="br-cell"><span class="bead-ring ${cell.code} ${cell.isLast ? 'latest' : ''}">${label}</span></div>`;
+      } else {
+        html += `<div class="br-cell"></div>`;
+      }
+    }
+  }
+  return html;
+}
+
+function matchFilter(tableName) {
+  const up = String(tableName || '').toUpperCase();
+  if (activeFilter === 'ALL') return true;
+  if (activeFilter === 'NUM') return /^\d+$/.test(up);
+  if (activeFilter === 'C1') {
+    const m = up.match(/^C0?(\d+)$/);
+    return m && Number(m[1]) >= 1 && Number(m[1]) <= 10;
+  }
+  if (activeFilter === 'C2') {
+    const m = up.match(/^C0?(\d+)$/);
+    return m && Number(m[1]) >= 11 && Number(m[1]) <= 22;
+  }
+  return true;
+}
+
+function setFilter(f, btn) {
+  activeFilter = f;
+  document.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderGrid();
+}
+
+function renderGrid() {
+  const q = ($('searchInput').value || '').trim().toUpperCase();
+  const filtered = allTablesData.filter(item => {
+    if (!item.seq || item.seq.length === 0) return false;
+    if (!matchFilter(item.table)) return false;
+    if (q && !String(item.table).toUpperCase().includes(q)) return false;
+    return true;
+  });
+
+  $('tableCountText').textContent = `${filtered.length} bàn hoạt động`;
+
+  if (!filtered.length) {
+    $('cardsGrid').innerHTML = `
+      <div style="grid-column:1/-1;background:#fff;border:3px solid #0d0d0d;padding:24px;text-align:center;font-weight:800">
+        Không có bàn hoạt động nào khớp với bộ lọc hiện tại.
+      </div>`;
+    return;
+  }
+
+  $('cardsGrid').innerHTML = filtered.map(t => {
+    const tblLower = String(t.table).toLowerCase();
+    const tblUpper = String(t.table).toUpperCase();
+    const roadHtml = renderRoadHTML(t.seq);
+
+    const winCnt = t.correct;
+    const loseCnt = t.wrong;
+    const tieCnt = t.realTieLogged || 0;
+    const totalSignals = t.evaluated + tieCnt;
+    const maxBar = Math.max(1, totalSignals);
+
+    const winPct = Math.round((winCnt / maxBar) * 100);
+    const losePct = Math.round((loseCnt / maxBar) * 100);
+    const tiePct = Math.round((tieCnt / maxBar) * 100);
+
+    const np = t.next_prediction;
+    const lotHoaHtml = (np && np.lot_hoa) ? `<span class="lot-hoa-tag">Lót Hoà</span>` : '';
+    const nextBadge = np
+      ? `<span class="next-chip ${np.code}"><span>Tay tới: ${np.code === 'B' ? 'BANKER' : 'PLAYER'} ${np.conf}%</span>${lotHoaHtml}</span>`
+      : `<span style="font-size:10.5px">Chờ tín hiệu</span>`;
+
+    return `
+      <article class="t-card">
+        <div class="t-card-head">
+          <div class="t-name">
+            <span class="t-diamond"></span>
+            <span>Sexy · Bàn ${tblUpper}</span>
+          </div>
+          <div class="head-actions">
+            <div class="live-tag"><i></i> Đang cập nhật</div>
+          </div>
+        </div>
+
+        <div class="road-area" style="cursor:pointer" onclick="openTableDetail('${t.table}')" title="Bấm để xem dự đoán & đối soát bàn ${tblUpper}">
+          <div class="road-scroll">
+            <div class="big-road">${roadHtml}</div>
+          </div>
+          <div class="road-legend">
+            <div class="leg-items">
+              <span class="leg-item"><span class="leg-dot P">P</span> Player (${t.countP})</span>
+              <span class="leg-item"><span class="leg-dot B">B</span> Banker (${t.countB})</span>
+              <span class="leg-item"><span class="leg-dot T">H</span> Hòa (${t.ties})</span>
+            </div>
+            <div class="shoe-meta">
+              ${t.shoeId ? `Shoe #${t.shoeId} · ` : ''}Ván #${t.totalHands}
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-area">
+          <div class="acc-big">
+            <strong>${totalSignals > 0 ? fmtAcc(t.accuracy) : '--%'}</strong>
+            <small>Tỷ lệ đúng thật</small>
+          </div>
+          <div class="bars-col">
+            <div class="bar-row">
+              <span>Thắng</span>
+              <div class="bar-track"><div class="bar-fill win" style="width:${winPct}%"></div></div>
+              <span class="bar-num">${winCnt}</span>
+            </div>
+            <div class="bar-row">
+              <span>Thua</span>
+              <div class="bar-track"><div class="bar-fill lose" style="width:${losePct}%"></div></div>
+              <span class="bar-num">${loseCnt}</span>
+            </div>
+            <div class="bar-row">
+              <span>Hòa</span>
+              <div class="bar-track"><div class="bar-fill tie" style="width:${tiePct}%"></div></div>
+              <span class="bar-num">${tieCnt}</span>
+            </div>
+            <div class="card-subfoot">
+              <span>${totalSignals > 0 ? `${totalSignals} phiên đã đối soát thật` : 'Đang chờ kết quả phiên tới...'}</span>
+              ${nextBadge}
+            </div>
+          </div>
+        </div>
+
+        <div class="card-footer-btns">
+          <button class="btn-enter" onclick="openTableDetail('${t.table}')">Vào bàn ${tblLower}</button>
+          <button class="btn-pip-card" onclick="openPiPForTable('${t.table}')" title="Mở cửa sổ PiP bàn này">📺 PiP</button>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+/* ==================== PIP LOGIC (NỔI NGOÀI TRÌNH DUYỆT & CẬP NHẬT LIÊN TỤC) ==================== */
+function getPiPTableObj() {
+  if (!allTablesData.length) return null;
+  let found = allTablesData.find(x => String(x.table).toUpperCase() === String(pipTableId).toUpperCase());
+  if (!found) {
+    found = allTablesData[0];
+    pipTableId = found.table;
+  }
+  return found;
+}
+
+function syncPiPUI() {
+  const t = getPiPTableObj();
+  if (!t) return;
+
+  const sel = $('pipTableSelect');
+  sel.innerHTML = allTablesData.map(item =>
+    `<option value="${item.table}" ${String(item.table).toUpperCase() === String(t.table).toUpperCase() ? 'selected' : ''}>Bàn ${String(item.table).toUpperCase()}</option>`
+  ).join('');
+
+  const tblUpper = String(t.table).toUpperCase();
+  const nextRound = Number(t.round || t.totalHands || 0) + 1;
+  const np = t.next_prediction;
+
+  $('pipTblTitle').textContent = tblUpper;
+  $('pipRoundText').textContent = np ? `Phiên ${nextRound} · Tin cậy ${np.conf}%` : `Phiên ${nextRound}`;
+
+  const box = $('pipPredBox');
+  if (np && np.code) {
+    box.className = `pip-pred-box ${np.code}`;
+    box.textContent = np.code === 'B' ? 'Banker' : 'Player';
+  } else {
+    box.className = 'pip-pred-box WAIT';
+    box.textContent = 'Đang phân tích...';
+  }
+
+  const lhEl = $('pipLotHoa');
+  if (lhEl) {
+    lhEl.style.display = (np && np.lot_hoa) ? 'block' : 'none';
+  }
+
+  // Đồng bộ Document Picture-in-Picture (nổi ngoài trình duyệt trên Desktop/Android Chrome)
+  if (docPipWin && !docPipWin.closed) {
+    const dTbl = docPipWin.document.getElementById('dPipTbl');
+    const dRnd = docPipWin.document.getElementById('dPipRnd');
+    const dBox = docPipWin.document.getElementById('dPipBox');
+    const dLot = docPipWin.document.getElementById('dPipLotHoa');
+    const dStat = docPipWin.document.getElementById('dPipStat');
+    if (dTbl) dTbl.textContent = `BÀN ${tblUpper}`;
+    if (dRnd) dRnd.textContent = `Phiên ${nextRound}${np ? ' • Tin cậy ' + np.conf + '%' : ''}`;
+    if (dBox) {
+      if (np && np.code) {
+        dBox.textContent = np.code === 'B' ? 'BANKER' : 'PLAYER';
+        dBox.style.background = np.code === 'B' ? '#ef4444' : '#2563eb';
+      } else {
+        dBox.textContent = 'CHỜ TÍN HIỆU';
+        dBox.style.background = '#6b7280';
+      }
+    }
+    if (dLot) {
+      dLot.style.display = (np && np.lot_hoa) ? 'block' : 'none';
+    }
+    if (dStat) {
+      const totReal = t.evaluated + (t.realTieLogged || 0);
+      dStat.textContent = totReal > 0
+        ? `Thật: ${t.correct}W - ${t.wrong}L (${fmtAcc(t.accuracy)})`
+        : 'Đang theo dõi phiên thật...';
+    }
+  }
+
+  drawPiPCanvasFrame();
+}
+
+function openPiPForTable(tableId) {
+  if (tableId) pipTableId = tableId;
+  else if (!pipTableId && allTablesData.length) pipTableId = allTablesData[0].table;
+
+  $('pipFloatWidget').classList.add('show');
+  syncPiPUI();
+  // Tự động kích hoạt PiP nổi ra ngoài trình duyệt ngay khi bấm nút PiP (trong user gesture)
+  launchNativeSystemPiP(true);
+}
+
+function closeInAppPiP() {
+  $('pipFloatWidget').classList.remove('show');
+}
+
+function switchPiPTable(val) {
+  pipTableId = val;
+  syncPiPUI();
+}
+
+function drawPiPCanvasFrame() {
+  const canvas = $('pipCanvas');
+  const ctx = canvas.getContext('2d');
+  const t = getPiPTableObj();
+  const W = canvas.width, H = canvas.height;
+
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.fillStyle = '#ffde59';
+  ctx.fillRect(0, 0, W, 68);
+
+  ctx.strokeStyle = '#0d0d0d';
+  ctx.lineWidth = 8;
+  ctx.strokeRect(4, 4, W - 8, H - 8);
+
+  ctx.beginPath();
+  ctx.moveTo(0, 68);
+  ctx.lineTo(W, 68);
+  ctx.lineWidth = 5;
+  ctx.stroke();
+
+  const tblUpper = t ? String(t.table).toUpperCase() : 'C09';
+  const nextRound = t ? (Number(t.round || t.totalHands || 0) + 1) : 1;
+  const np = t ? t.next_prediction : null;
+
+  ctx.fillStyle = '#0d0d0d';
+  ctx.font = '900 28px sans-serif';
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(`BÀN ${tblUpper}`, 20, 36);
+
+  ctx.fillStyle = '#22c55e';
+  ctx.fillRect(W - 146, 15, 126, 38);
+  ctx.lineWidth = 4;
+  ctx.strokeRect(W - 146, 15, 126, 38);
+
+  ctx.fillStyle = '#0d0d0d';
+  ctx.font = '900 18px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('TRỰC TIẾP', W - 83, 35);
+
+  ctx.fillStyle = '#0d0d0d';
+  ctx.font = '900 24px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(`Phiên ${nextRound}${np ? ' • ' + np.conf + '%' : ''}`, W / 2, 102);
+
+  const boxX = 40, boxY = 126, boxW = W - 80, boxH = 96;
+  let label = 'PLAYER';
+  let bg = '#2563eb';
+  if (np && np.code === 'B') {
+    label = 'BANKER';
+    bg = '#ef4444';
+  } else if (!np || !np.code) {
+    label = 'CHỜ CẦU';
+    bg = '#6b7280';
+  }
+
+  ctx.fillStyle = bg;
+  ctx.fillRect(boxX, boxY, boxW, boxH);
+  ctx.lineWidth = 5;
+  ctx.strokeStyle = '#0d0d0d';
+  ctx.strokeRect(boxX, boxY, boxW, boxH);
+
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '900 46px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(label, W / 2, boxY + boxH / 2 + 2);
+
+  // Vẽ nhãn "Lót Hoà" ở dưới dự đoán phiên trên cửa sổ PiP ngoài trình duyệt khi cầu nổi đậm
+  if (np && np.lot_hoa) {
+    ctx.fillStyle = '#16a34a';
+    ctx.fillRect(boxX + 60, boxY + boxH + 10, boxW - 120, 34);
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = '#0d0d0d';
+    ctx.strokeRect(boxX + 60, boxY + boxH + 10, boxW - 120, 34);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '900 20px sans-serif';
+    ctx.fillText('LÓT HOÀ', W / 2, boxY + boxH + 28);
+  }
+
+  // Dòng thống kê thật dưới cùng của cửa sổ PiP ngoài trình duyệt
+  const totReal = t ? (t.evaluated + (t.realTieLogged || 0)) : 0;
+  const footTxt = (t && totReal > 0)
+    ? `Thật: ${t.correct} Thắng · ${t.wrong} Thua (${fmtAcc(t.accuracy)})`
+    : 'Đang đối soát kết quả phiên thật...';
+  ctx.fillStyle = '#374151';
+  ctx.font = '800 18px sans-serif';
+  ctx.fillText(footTxt, W / 2, 294);
+}
+
+// Giữ vòng lặp fetch chạy ngầm ngay cả khi người dùng thoát ra ngoài trình duyệt / chuyển sang app nhà cái
+function ensureBackgroundPiPSync() {
+  if (pipBackgroundTimer) return;
+  pipBackgroundTimer = setInterval(() => {
+    if (document.hidden || (docPipWin && !docPipWin.closed) || document.pictureInPictureElement) {
+      loadAllTables(false);
+    }
+  }, 4000);
+}
+
+async function launchNativeSystemPiP(silent = false) {
+  const t = getPiPTableObj();
+  if (!t) return;
+
+  ensureBackgroundPiPSync();
+
+  // 1. Ưu tiên Document Picture-in-Picture (cửa sổ HTML nổi thực sự trên hệ điều hành, đổi bàn ngay trong PiP)
+  if ('documentPictureInPicture' in window) {
+    try {
+      if (docPipWin && !docPipWin.closed) {
+        syncPiPUI();
+        return;
+      }
+      docPipWin = await window.documentPictureInPicture.requestWindow({
+        width: 285,
+        height: 255,
+      });
+      const tblUpper = String(t.table).toUpperCase();
+      const nextRound = Number(t.round || t.totalHands || 0) + 1;
+      const np = t.next_prediction;
+      const sideTxt = np ? (np.code === 'B' ? 'BANKER' : 'PLAYER') : 'CHỜ CẦU';
+      const sideBg = np ? (np.code === 'B' ? '#ef4444' : '#2563eb') : '#6b7280';
+      const lotDisplay = (np && np.lot_hoa) ? 'block' : 'none';
+      const optionsHtml = allTablesData.map(item =>
+        `<option value="${item.table}" ${String(item.table).toUpperCase() === tblUpper ? 'selected' : ''}>Bàn ${String(item.table).toUpperCase()}</option>`
+      ).join('');
+
+      docPipWin.document.body.innerHTML = `
+        <style>
+          *{box-sizing:border-box;margin:0;font-family:system-ui,-apple-system,sans-serif}
+          body{background:#fff;border:3px solid #0d0d0d;height:100vh;display:flex;flex-direction:column;overflow:hidden}
+          .top{background:#ffde59;border-bottom:3px solid #0d0d0d;padding:6px 10px;display:flex;justify-content:space-between;align-items:center}
+          .top b{font-size:15px;font-weight:900}
+          .live{background:#22c55e;border:2px solid #0d0d0d;padding:2px 7px;font-size:10.5px;font-weight:900}
+          .main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 12px}
+          .rnd{font-size:13.5px;font-weight:900;margin-bottom:6px;color:#0d0d0d}
+          .box{width:100%;padding:10px;border:3px solid #0d0d0d;background:${sideBg};color:#fff;font-size:26px;font-weight:900;text-align:center}
+          .lot{margin-top:6px;width:100%;padding:4px 8px;background:#16a34a;color:#fff;border:2px solid #0d0d0d;font-size:12.5px;font-weight:900;text-align:center;text-transform:uppercase}
+          .stat{margin-top:6px;font-size:11px;font-weight:800;color:#4b5563}
+          .foot{padding:5px 10px;background:#f8fafc;border-top:2px solid #0d0d0d;display:flex;gap:6px}
+          select{flex:1;border:2px solid #0d0d0d;padding:3px 6px;font-size:11px;font-weight:900;background:#fff}
+        </style>
+        <div class="top"><b id="dPipTbl">BÀN ${tblUpper}</b><span class="live">TRỰC TIẾP</span></div>
+        <div class="main">
+          <div class="rnd" id="dPipRnd">Phiên ${nextRound}${np ? ' • Tin cậy ' + np.conf + '%' : ''}</div>
+          <div class="box" id="dPipBox">${sideTxt}</div>
+          <div class="lot" id="dPipLotHoa" style="display:${lotDisplay}">Lót Hoà</div>
+          <div class="stat" id="dPipStat">Đang đồng bộ thời gian thực...</div>
+        </div>
+        <div class="foot">
+          <select id="dPipSel">${optionsHtml}</select>
+        </div>
+      `;
+
+      const selEl = docPipWin.document.getElementById('dPipSel');
+      if (selEl) {
+        selEl.addEventListener('change', function () {
+          switchPiPTable(this.value);
+        });
+      }
+      return;
+    } catch (_) {}
+  }
+
+  // 2. Fallback chuẩn Video Picture-in-Picture (Hoạt động trên cả điện thoại Android / iOS Safari / Chrome khi thoát khỏi trình duyệt)
+  try {
+    drawPiPCanvasFrame();
+    if (!pipCanvasInterval) {
+      pipCanvasInterval = setInterval(drawPiPCanvasFrame, 1000);
+    }
+    const video = $('pipVideo');
+    if (!video.srcObject) {
+      video.srcObject = $('pipCanvas').captureStream(15);
+    }
+    await video.play();
+    if (document.pictureInPictureElement) {
+      syncPiPUI();
+    } else if (video.requestPictureInPicture) {
+      await video.requestPictureInPicture();
+    } else if (video.webkitSetPresentationMode) {
+      video.webkitSetPresentationMode('picture-in-picture');
+    } else if (!silent) {
+      alert('Trình duyệt của bạn đang dùng chế độ PiP nổi trực tiếp trên trang!');
+    }
+  } catch (e) {
+    if (!silent) {
+      alert('Bấm nút "Nổi ngoài app ↗" lần nữa để bật cửa sổ PiP nổi ra ngoài màn hình chính.');
+    }
+  }
+}
+
+// Tự động bật Video PiP khi người dùng rời khỏi tab trình duyệt nếu đang mở widget PiP
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && $('pipFloatWidget').classList.contains('show')) {
+    ensureBackgroundPiPSync();
+    if (!document.pictureInPictureElement && !(docPipWin && !docPipWin.closed)) {
+      const video = $('pipVideo');
+      if (video && video.requestPictureInPicture && video.readyState >= 2) {
+        video.requestPictureInPicture().catch(() => {});
+      }
+    }
+  }
+});
+
+(function initDraggablePiP() {
+  const widget = $('pipFloatWidget');
+  const handle = $('pipDragHandle');
+  let dragging = false, startX = 0, startY = 0, origLeft = 0, origTop = 0;
+
+  function onStart(clientX, clientY) {
+    dragging = true;
+    const rect = widget.getBoundingClientRect();
+    widget.style.left = rect.left + 'px';
+    widget.style.top = rect.top + 'px';
+    widget.style.bottom = 'auto';
+    startX = clientX;
+    startY = clientY;
+    origLeft = rect.left;
+    origTop = rect.top;
+  }
+
+  function onMove(clientX, clientY) {
+    if (!dragging) return;
+    const maxL = window.innerWidth - widget.offsetWidth;
+    const maxT = window.innerHeight - widget.offsetHeight;
+    const nextL = Math.max(0, Math.min(maxL, origLeft + (clientX - startX)));
+    const nextT = Math.max(0, Math.min(maxT, origTop + (clientY - startY)));
+    widget.style.left = nextL + 'px';
+    widget.style.top = nextT + 'px';
+  }
+
+  handle.addEventListener('mousedown', e => {
+    if (e.target.tagName === 'BUTTON') return;
+    onStart(e.clientX, e.clientY);
+  });
+  window.addEventListener('mousemove', e => onMove(e.clientX, e.clientY));
+  window.addEventListener('mouseup', () => dragging = false);
+
+  handle.addEventListener('touchstart', e => {
+    if (e.target.tagName === 'BUTTON') return;
+    const t = e.touches[0];
+    onStart(t.clientX, t.clientY);
+  }, { passive: true });
+  window.addEventListener('touchmove', e => {
+    if (!dragging) return;
+    const t = e.touches[0];
+    onMove(t.clientX, t.clientY);
+  }, { passive: true });
+  window.addEventListener('touchend', () => dragging = false);
+})();
+
+/* ==================== FETCH DATA WITH TOKEN ==================== */
+async function loadAllTables(force = false) {
+  if (!activeToken) return;
+  const q = force ? '?force=1' : '';
+  const headers = authHeaders();
+  try {
+    const [tkRes, ddRes, hlRes] = await Promise.all([
+      fetch('/api/thongke' + q, { headers }).then(r => r.ok ? decryptApiResponse(r) : { data: [] }),
+      fetch('/api/dudoan' + q, { headers }).then(r => r.ok ? decryptApiResponse(r) : null),
+      fetch('/health').then(r => r.json())
+    ]);
+
+    if (!ddRes || !ddRes.success) {
+      $('sysText').textContent = 'Chưa thuê gói Dự đoán / Hết hạn';
+      $('sysDot').style.background = '#dc2626';
+      return;
+    }
+
+    const statsMap = {};
+    (tkRes.data || []).forEach(s => {
+      statsMap[String(s.table).toUpperCase()] = s;
+    });
+
+    const combined = (ddRes.data || [])
+      .map(item => {
+        const key = String(item.table).toUpperCase();
+        const st = statsMap[key] || {};
+        const rawSeq = String(item.result || '').toUpperCase().split('').filter(c => 'BPT'.includes(c));
+        const seq = rawSeq.length ? rawSeq : (item.du_doan ? [item.du_doan === 'BANKER' ? 'B' : 'P'] : []);
+        if (!seq.length) return null;
+
+        // 100% lịch sử thật đã đối soát theo thời gian thực
+        const handsAll = st.hands || [];
+        let correct = 0, wrong = 0, realTieLogged = 0;
+        handsAll.forEach(h => {
+          if (h.dung === true) correct++;
+          else if (h.dung === false) wrong++;
+          else realTieLogged++;
+        });
+
+        const evaluated = correct + wrong;
+        const accuracy = evaluated > 0 ? (correct / evaluated) * 100 : 0;
+
+        return {
+          table: item.table,
+          shoeId: item.shoeId || '',
+          round: item.round || '',
+          seq,
+          totalHands: seq.length,
+          countP: seq.filter(c => c === 'P').length,
+          countB: seq.filter(c => c === 'B').length,
+          ties: seq.filter(c => c === 'T').length,
+          correct,
+          wrong,
+          realTieLogged,
+          evaluated,
+          accuracy,
+          next_prediction: st.next_prediction || (item.du_doan ? {
+            code: item.du_doan === 'BANKER' ? 'B' : 'P',
+            conf: item.confidence,
+            lot_hoa: !!item.lot_hoa
+          } : null),
+          hands: handsAll
+        };
+      })
+      .filter(Boolean);
+
+    combined.sort((a, b) => {
+      if (b.accuracy !== a.accuracy) return b.accuracy - a.accuracy;
+      if (b.evaluated !== a.evaluated) return b.evaluated - a.evaluated;
+      return b.totalHands - a.totalHands;
+    });
+
+    allTablesData = combined;
+    $('sysText').textContent = ddRes.source === 'stale' ? 'Cache cũ' : 'Đang hoạt động';
+    $('sysDot').style.background = '#16a34a';
+    if (hlRes && hlRes.uptime != null) {
+      const m = Math.floor(hlRes.uptime / 60);
+      $('uptimeText').textContent = `Uptime: ${m}m · Live Real-Time`;
+    }
+
+    renderGrid();
+    syncPiPUI();
+
+    // Nếu đang mở modal chi tiết bàn thì tự động cập nhật bảng lịch sử dự đoán thật luôn
+    if ($('detailModal').classList.contains('open') && activeDetailTableId) {
+      renderTableDetailContent(activeDetailTableId);
+    }
+  } catch (err) {
+    $('sysText').textContent = 'Mất kết nối';
+    $('sysDot').style.background = '#dc2626';
+  }
+}
+
+async function renderTableDetailContent(tableId) {
+  try {
+    const rawRes = await fetch('/api/history?table=' + encodeURIComponent(tableId), { headers: authHeaders() });
+    if (!rawRes.ok) throw new Error('Key của bạn chưa thuê gói History (404)');
+    const res = await decryptApiResponse(rawRes);
+    if (!res.success) throw new Error(res.error || 'Không tải được lịch sử');
+
+    const cardFallback = allTablesData.find(x => String(x.table).toUpperCase() === String(tableId).toUpperCase());
+    const fallbackSide = cardFallback && cardFallback.seq && cardFallback.seq.length
+      ? (cardFallback.seq[cardFallback.seq.length - 1] === 'B' ? 'PLAYER' : 'BANKER')
+      : 'BANKER';
+    const np = res.next_prediction || (cardFallback && cardFallback.next_prediction ? {
+      du_doan: cardFallback.next_prediction.code === 'B' ? 'BANKER' : 'PLAYER',
+      conf: cardFallback.next_prediction.conf || 62,
+      lot_hoa: !!cardFallback.next_prediction.lot_hoa
+    } : { du_doan: fallbackSide, conf: 60, lot_hoa: false });
+    const nextStr = np
+      ? `${np.du_doan} (${np.conf}%)${np.lot_hoa ? '<br><span class="lot-hoa-badge">Lót Hoà</span>' : ''}`
+      : 'Chưa đủ dữ liệu';
+    const rowsHtml = (res.hands || []).map(h => {
+      const statusBadge = h.dung === true
+        ? `<span style="background:#dcfce7;border:1.5px solid #0d0d0d;padding:2px 7px;font-weight:900;color:#15803d">✓ ĐÚNG</span>`
+        : (h.dung === false
+          ? `<span style="background:#fee2e2;border:1.5px solid #0d0d0d;padding:2px 7px;font-weight:900;color:#b91c1c">✕ SAI</span>`
+          : `<span style="background:#fef9c3;border:1.5px solid #0d0d0d;padding:2px 7px;font-weight:900">HÒA</span>`);
+
+      const lhHist = h.lot_hoa ? `<div><span class="lot-hoa-badge" style="font-size:9px;padding:1px 5px">Lót Hoà</span></div>` : '';
+
+      return `
+        <tr>
+          <td>#${h.van}</td>
+          <td><span class="tag-side ${h.du_doan_code}">${h.du_doan}</span> <small>(${h.conf || '--'}%)</small>${lhHist}</td>
+          <td><span class="tag-side ${h.ket_qua_code}">${h.ket_qua === 'TIE' ? 'HÒA' : h.ket_qua}</span></td>
+          <td>${statusBadge}</td>
+        </tr>
+      `;
+    }).join('');
+
+    $('modalTableBody').innerHTML = `
+      <div class="modal-summary">
+        <div class="ms-item"><small>DỰ ĐOÁN TAY TỚI</small><strong>${nextStr}</strong></div>
+        <div class="ms-item"><small>TỶ LỆ ĐÚNG THẬT</small><strong>${res.evaluated_hands > 0 ? res.accuracy + '%' : '--'} (${res.correct}/${res.evaluated_hands})</strong></div>
+        <div class="ms-item"><small>CHUỖI THẮNG MAX</small><strong>${res.max_win_streak} ván</strong></div>
+      </div>
+      <table class="hist-table">
+        <thead>
+          <tr><th>Ván</th><th>Dự đoán AI (Đã chốt)</th><th>Kết quả thật</th><th>Đối soát</th></tr>
+        </thead>
+        <tbody>${rowsHtml || '<tr><td colspan="4" style="text-align:center;padding:16px;color:#4b5563">Chưa có phiên nào kết thúc kể từ lúc mở tool — hệ thống đang chốt kèo phiên tới và sẽ tự ghi kết quả thật khi ván ra!</td></tr>'}</tbody>
+      </table>
+    `;
+  } catch (e) {
+    $('modalTableBody').innerHTML = `<div style="color:#dc2626;font-weight:800">${e.message}</div>`;
+  }
+}
+
+async function openTableDetail(tableId) {
+  activeDetailTableId = tableId;
+  $('modalTableTitle').textContent = `Đối soát thật · Bàn ${String(tableId).toUpperCase()}`;
+  $('modalPipBtn').onclick = () => {
+    closeDetailModal();
+    openPiPForTable(tableId);
+  };
+  $('modalTableBody').innerHTML = `<div style="padding:20px;text-align:center;font-weight:800">Đang tải dữ liệu bàn ${tableId}...</div>`;
+  $('detailModal').classList.add('open');
+  await renderTableDetailContent(tableId);
+}
+
+function closeDetailModal() {
+  activeDetailTableId = null;
+  $('detailModal').classList.remove('open');
+}
+
+function openToolsModal() {
+  $('toolsModal').classList.add('open');
+}
+
+function closeToolsModal() {
+  $('toolsModal').classList.remove('open');
+}
+
+async function fetchApiPreview(url) {
+  $('apiJsonPreview').textContent = 'Đang gọi ' + url + '...';
+  try {
+    const r = await fetch(url, { headers: authHeaders() });
+    if (!r.ok) {
+      $('apiJsonPreview').textContent = `HTTP ${r.status}: Key của bạn chưa thuê endpoint này hoặc token hết hạn.`;
+      return;
+    }
+    const j = await decryptApiResponse(r);
+    $('apiJsonPreview').textContent = JSON.stringify(j, null, 2);
+  } catch (e) {
+    $('apiJsonPreview').textContent = 'Lỗi: ' + e.message;
+  }
+}
+
+if (activeToken && activeToken.startsWith('TK-BCR1D-')) {
+  enterDashboard();
+} else if ($('gateKeyInput').value.trim()) {
+  activateRentalKey();
+}
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4ee7bbc785e4484e8da11248beef5105","r":1,"spa":2}' crossorigin="anonymous"></script>
+
+<div id="devtoolsSecurityShield" style="display:none;position:fixed;inset:0;z-index:2147483647;background:#09090b;color:#ffffff;align-items:center;justify-content:center;padding:20px;text-align:center;">
+  <div style="max-width:460px;width:100%;background:#18181b;border:3px solid #ef4444;box-shadow:8px 8px 0 #ef4444;padding:24px 20px;">
+    <div style="font-size:20px;font-weight:900;color:#fca5a5;margin-bottom:10px;text-transform:uppercase;">bảo mật phát Hiện DevTool (F12)</div>
+    <div style="font-size:15px;font-weight:800;line-height:1.5;color:#ffffff;">Vui lòng tắt DevTool hoặc F5</div>
+    <button onclick="window.location.reload()" style="margin-top:16px;background:#ffde59;color:#0d0d0d;border:2px solid #0d0d0d;padding:10px 18px;font-weight:900;cursor:pointer;text-transform:uppercase;">F5 Tải lại trang</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  var devToolsTripped = false;
+  var baselineWidthGap = null;
+  var baselineHeightGap = null;
+
+  function purgeAndLockPage() {
+    devToolsTripped = true;
+    try {
+      if (typeof pollTimer !== 'undefined' && pollTimer) {
+        clearInterval(pollTimer);
+      }
+    } catch (_) {}
+
+    var wrap = document.getElementById('mainAppWrap');
+    var gate = document.getElementById('keyGate');
+    var shield = document.getElementById('devtoolsSecurityShield');
+
+    if (wrap) {
+      wrap.innerHTML = '';
+      wrap.classList.remove('unlocked');
+      wrap.style.setProperty('display', 'none', 'important');
+    }
+    if (gate) {
+      gate.innerHTML = '';
+      gate.style.setProperty('display', 'none', 'important');
+    }
+    if (shield) {
+      shield.style.setProperty('display', 'flex', 'important');
+    }
+  }
+
+  window.isDevToolsBlocked = function () {
+    return devToolsTripped;
+  };
+
+  function captureBaselineViewport() {
+    if (window.outerWidth > 0 && window.innerWidth > 0 && baselineWidthGap === null) {
+      baselineWidthGap = Math.abs(window.outerWidth - window.innerWidth);
+    }
+    if (window.outerHeight > 0 && window.innerHeight > 0 && baselineHeightGap === null) {
+      baselineHeightGap = Math.abs(window.outerHeight - window.innerHeight);
+    }
+  }
+
+  function detectDevTools() {
+    captureBaselineViewport();
+
+    // 1. Mobile console / inspect tools
+    var mobileInspector = Boolean(
+      window.eruda ||
+      window.__ERUDA__ ||
+      window.vConsole ||
+      window.__VCONSOLE__ ||
+      window.Chii ||
+      window.__CHII__
+    );
+    if (mobileInspector) {
+      purgeAndLockPage();
+      return;
+    }
+
+    // 2. Desktop / docked DevTools viewport delta
+    if (window.outerWidth > 0 && window.innerWidth > 0 && window.outerHeight > 0 && window.innerHeight > 0) {
+      var curW = Math.abs(window.outerWidth - window.innerWidth);
+      var curH = Math.abs(window.outerHeight - window.innerHeight);
+      var baseW = baselineWidthGap || 0;
+      var baseH = baselineHeightGap || 0;
+      if ((curW - baseW > 150) || (curH - baseH > 180) || curW > 220 || curH > 280) {
+        purgeAndLockPage();
+        return;
+      }
+    }
+
+    // 3. Console / debugger pause probe (khi mở DevTools / Console sẽ bị dừng lâu hơn bình thường)
+    var t0 = performance.now();
+    try {
+      (function () {
+        var checkProbe = new Function('var d = new Date(); debugger; return new Date() - d;');
+        var elapsed = checkProbe();
+        if (elapsed > 90 || (performance.now() - t0) > 120) {
+          purgeAndLockPage();
+        }
+      })();
+    } catch (_) {}
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    captureBaselineViewport();
+    var gate = document.getElementById('keyGate');
+    var wrap = document.getElementById('mainAppWrap');
+    if (!devToolsTripped) {
+      if (gate && (!window.activeToken || !String(window.activeToken).startsWith('TK-BCR1D-'))) {
+        gate.style.display = 'flex';
+      }
+      if (wrap && (!window.activeToken || !String(window.activeToken).startsWith('TK-BCR1D-'))) {
+        wrap.style.setProperty('display', 'none', 'important');
+      }
+    }
+    detectDevTools();
+  });
+
+  window.addEventListener('resize', detectDevTools);
+  setInterval(detectDevTools, 650);
+
+  document.addEventListener('contextmenu', function (e) {
+    e.preventDefault();
+    return false;
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = String(e.key || '').toLowerCase();
+    if (
+      e.key === 'F12' ||
+      (e.ctrlKey && e.shiftKey && ['i', 'j', 'c', 'k'].includes(k)) ||
+      (e.metaKey && e.altKey && ['i', 'j', 'c', 'k'].includes(k)) ||
+      (e.ctrlKey && ['u', 's', 'p'].includes(k)) ||
+      (e.metaKey && ['u', 's'].includes(k))
+    ) {
+      e.preventDefault();
+      e.stopPropagation();
+      purgeAndLockPage();
+      return false;
+    }
+  }, true);
+})();
+</script>
+
+</body>
+</html>
