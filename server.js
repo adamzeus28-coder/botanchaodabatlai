@@ -15,10 +15,11 @@ const VALID_TOKEN = 'TK-BCR1D-ZEUSS-LOCKED';
 
 // Lưu trạng thái khóa 1 thiết bị cho key BCR-1NGAY-ZEUSS (trong RAM + file /tmp/key_lock.json nếu có)
 const LOCK_FILE = '/tmp/bcr_1ngay_lock.json';
+const MAX_DEVICES = 2;
+
 let keyLockState = {
   locked: false,
-  deviceId: null,
-  ip: null,
+  devices: [], // mảng tối đa 2 thiết bị: [{ deviceId, ip }]
   activatedAt: null,
   expiresAt: null
 };
@@ -434,24 +435,27 @@ const server = http.createServer(async (req, res) => {
         return sendJson(res, 403, { success: false, error: 'Key BCR-1NGAY-ZEUSS đã hết hạn 1 ngày' });
       }
 
-      // Nếu key đã được thiết bị khác kích hoạt -> khóa lại và báo đúng thông báo gắn IP + @cskhzeuss9
-      if (keyLockState.locked && keyLockState.deviceId !== fp) {
-        const boundIp = keyLockState.ip || clientIp;
-        return sendJson(res, 403, {
-          success: false,
-          error: `Key đã gắn với ip : ${boundIp} vui lòng nhắn @cskhzeuss9`
-        });
+      if (!Array.isArray(keyLockState.devices)) {
+        keyLockState.devices = [];
       }
 
-      // Thiết bị đầu tiên kích hoạt hợp lệ -> khóa thiết bị & IP trong 1 ngày
-      if (!keyLockState.locked) {
-        keyLockState = {
-          locked: true,
-          deviceId: fp,
-          ip: clientIp,
-          activatedAt: nowSec,
-          expiresAt: nowSec + KEY_DURATION_SEC
-        };
+      const existingDev = keyLockState.devices.find((d) => d && d.deviceId === fp);
+
+      // Cho phép tối đa 2 thiết bị; từ thiết bị thứ 3 trở đi báo khóa gắn IP + @cskhzeuss9
+      if (!existingDev) {
+        if (keyLockState.devices.length >= MAX_DEVICES) {
+          const boundIp = (keyLockState.devices[0] && keyLockState.devices[0].ip) || clientIp;
+          return sendJson(res, 403, {
+            success: false,
+            error: `Key đã gắn với ip : ${boundIp} vui lòng nhắn @cskhzeuss9`
+          });
+        }
+        keyLockState.devices.push({ deviceId: fp, ip: clientIp });
+        if (!keyLockState.locked) {
+          keyLockState.locked = true;
+          keyLockState.activatedAt = nowSec;
+          keyLockState.expiresAt = nowSec + KEY_DURATION_SEC;
+        }
         persistLockState();
       }
 
