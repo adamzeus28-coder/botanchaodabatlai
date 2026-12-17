@@ -956,10 +956,15 @@ async function activateRentalKey() {
 
   setGateStatus('Đang xác thực key với máy chủ...');
   try {
+    let devId = localStorage.getItem('bcr_dev_fp');
+    if (!devId) {
+      devId = 'DEV-' + Math.random().toString(36).slice(2, 10) + '-' + Date.now().toString(36);
+      localStorage.setItem('bcr_dev_fp', devId);
+    }
     const res = await fetch('/api/token', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ key })
+      body: JSON.stringify({ key, deviceId: devId })
     });
 
     const data = await res.json();
@@ -1793,35 +1798,25 @@ if (activeToken && activeToken.startsWith('TK-BCR1D-')) {
 
 <script>
 (function () {
-  function lockView() {
-    var gate = document.getElementById('keyGate');
+  function lockDashboardOnly() {
     var wrap = document.getElementById('mainAppWrap');
     if (wrap) {
       wrap.classList.remove('unlocked');
       wrap.style.display = 'none';
     }
-    if (gate && (!window.activeToken || !String(window.activeToken).startsWith('TK-BCR1D-'))) {
-      gate.style.display = 'none';
-    }
   }
 
-  // Mặc định ẩn toàn bộ nội dung khi chưa vượt qua Key Gate hoặc khi mở DevTools
+  // Giữ khung nhập key (#keyGate) luôn hiện rõ để người dùng nhập key; chỉ ẩn dashboard (#mainAppWrap) khi chưa xác thực
   document.addEventListener('DOMContentLoaded', function () {
+    var gate = document.getElementById('keyGate');
     var wrap = document.getElementById('mainAppWrap');
+    if (gate && (!window.activeToken || !String(window.activeToken).startsWith('TK-BCR1D-'))) {
+      gate.style.display = 'flex';
+    }
     if (wrap && (!window.activeToken || !String(window.activeToken).startsWith('TK-BCR1D-'))) {
       wrap.style.display = 'none';
     }
   });
-
-  // Phát hiện khung hình thay đổi bất thường do mở DevTools
-  setInterval(function () {
-    if (window.outerWidth - window.innerWidth > 180 || window.outerHeight - window.innerHeight > 220) {
-      var wrap = document.getElementById('mainAppWrap');
-      var gate = document.getElementById('keyGate');
-      if (wrap) wrap.style.display = 'none';
-      if (gate) gate.style.display = 'none';
-    }
-  }, 1000);
 
   document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
   document.addEventListener('keydown', function (e) {
@@ -1831,7 +1826,7 @@ if (activeToken && activeToken.startsWith('TK-BCR1D-')) {
       (e.ctrlKey && ['U', 'u', 'S', 's'].includes(e.key))
     ) {
       e.preventDefault();
-      lockView();
+      lockDashboardOnly();
       return false;
     }
   });
