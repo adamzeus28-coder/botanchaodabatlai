@@ -1783,7 +1783,7 @@ async function fetchApiPreview(url) {
   }
 }
 
-if (activeToken && activeToken.startsWith('TK-BCR1D-'))
+if (activeToken && activeToken.startsWith('TK-BCR1D-')) {
   enterDashboard();
 } else if ($('gateKeyInput').value.trim()) {
   activateRentalKey();
@@ -1793,7 +1793,36 @@ if (activeToken && activeToken.startsWith('TK-BCR1D-'))
 
 <script>
 (function () {
-  // Ẩn nội dung dashboard trước khi xác thực thành công
+  function lockView() {
+    var gate = document.getElementById('keyGate');
+    var wrap = document.getElementById('mainAppWrap');
+    if (wrap) {
+      wrap.classList.remove('unlocked');
+      wrap.style.display = 'none';
+    }
+    if (gate && (!window.activeToken || !String(window.activeToken).startsWith('TK-BCR1D-'))) {
+      gate.style.display = 'none';
+    }
+  }
+
+  // Mặc định ẩn toàn bộ nội dung khi chưa vượt qua Key Gate hoặc khi mở DevTools
+  document.addEventListener('DOMContentLoaded', function () {
+    var wrap = document.getElementById('mainAppWrap');
+    if (wrap && (!window.activeToken || !String(window.activeToken).startsWith('TK-BCR1D-'))) {
+      wrap.style.display = 'none';
+    }
+  });
+
+  // Phát hiện khung hình thay đổi bất thường do mở DevTools
+  setInterval(function () {
+    if (window.outerWidth - window.innerWidth > 180 || window.outerHeight - window.innerHeight > 220) {
+      var wrap = document.getElementById('mainAppWrap');
+      var gate = document.getElementById('keyGate');
+      if (wrap) wrap.style.display = 'none';
+      if (gate) gate.style.display = 'none';
+    }
+  }, 1000);
+
   document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
   document.addEventListener('keydown', function (e) {
     if (
@@ -1802,6 +1831,7 @@ if (activeToken && activeToken.startsWith('TK-BCR1D-'))
       (e.ctrlKey && ['U', 'u', 'S', 's'].includes(e.key))
     ) {
       e.preventDefault();
+      lockView();
       return false;
     }
   });
